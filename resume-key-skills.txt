@@ -1,0 +1,30 @@
+﻿01. InterviewX AI | AI-Powered Interview Preparation and Assessment Platform
+02. PURPOSE: Helps candidates practice technical interviews, coding, system design, aptitude, and production incident response.
+03. FRONTEND: Responsive web application built with Next.js 16, React 19, TypeScript, and Tailwind CSS.
+04. AUTHENTICATION: Supports account registration, login, authenticated sessions, and user-specific learning data.
+05. INTERVIEW SETUP: Configures target engineering role, experience level, interview difficulty, and session duration.
+06. INTERVIEW PLANNING: Creates timed interview rounds using role competency maps, question banks, and candidate resume details.
+07. RESUME ANALYSIS: Accepts PDF and DOCX resumes and uses Google Gemini to extract skills, projects, experience, and education.
+08. RESUME-BASED QUESTIONS: Uses extracted resume facts to tailor interview questions and follow-ups to candidate experience.
+09. LIVE INTERVIEWS: Provides a voice-based AI interviewer through Gemini Live, microphone audio, spoken responses, and captions.
+10. SESSION CONTROL: Tracks interview turns, questions, timing, transcript, round progress, and session recovery on the server.
+11. TECHNICAL EVALUATION: Scores answer evidence across technical skills, coding, communication, fundamentals, and reasoning.
+12. CODING INTERVIEWS: Adds timed coding assessments with problem statements, supported languages, and automated test execution.
+13. CODE EXECUTION: Integrates Judge0 to run candidate code against sample and custom test inputs.
+14. SYSTEM DESIGN: Generates dedicated architecture interviews covering requirements, estimation, scalability, reliability, and trade-offs.
+15. CRISIS SIMULATION: Recreates production incidents such as database overload, API latency, Redis outages, and deployment failures.
+16. INCIDENT INVESTIGATION: Provides simulated logs, infrastructure tools, terminal commands, and live service telemetry metrics.
+17. INCIDENT SCORING: Evaluates root-cause analysis, prioritization, technical correctness, trade-offs, and recovery strategy.
+18. MULTI-AGENT REVIEW: Compares feedback from AI Tech Lead, Software Architect, and Hiring Manager evaluator roles.
+19. RESUME TRUTH MAP: Links resume claims to interview answers and labels evidence as demonstrated, partially demonstrated, or not yet demonstrated.
+20. ASSESSMENT REPORTS: Combines scores, evidence, strengths, skill gaps, panel feedback, and recommendations into candidate reports.
+21. INTERVIEW REPLAY: Presents interview transcripts with timestamps and reviewable answer evidence.
+22. LEARNING ROADMAP: Recommends a personalized, phased study plan based on identified technical and architectural gaps.
+23. CODING PRACTICE: Offers a problem bank, code editor, language selection, code runs, submissions, and progress tracking.
+24. APTITUDE PRACTICE: Organizes quantitative aptitude, logical reasoning, and verbal ability questions by topic and difficulty.
+25. APTITUDE TOOLS: Supports must-do and advanced filters, bookmarks, incorrect-question review, timed assessments, and explanations.
+26. DASHBOARD: Summarizes preparation activity, interview history, assessment results, and learning progress.
+27. API LAYER: Uses Next.js Route Handlers for interview, resume, coding, assessment, reporting, and practice workflows.
+28. AI SERVICES: Integrates Google Gemini; includes a Python FastAPI AI service and a Node.js/Express backend service.
+29. DATA AND SECURITY: Uses Supabase PostgreSQL, Supabase Auth, Row Level Security, and protected server-side operations.
+30. KEYWORDS: Programming, data structures, algorithms, web development, TypeScript, React, Next.js, Python, FastAPI, Gemini, Supabase, PostgreSQL, REST APIs, AI, and full-stack development.
