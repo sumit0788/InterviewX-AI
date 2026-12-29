@@ -25,7 +25,7 @@ export default function SetupStepper() {
   const currentIndex = getCurrentStepIndex();
 
   return (
-    <div className="w-full bg-[#070b1a]/90 border-b border-cyan-500/10 py-3 px-4 sm:px-6">
+    <div className="w-full ink bg-ink/90 border-b border-cyan-500/10 py-3 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between relative">
           {/* Background connecting track */}
@@ -53,10 +53,10 @@ export default function SetupStepper() {
                 <div
                   className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 font-mono text-xs ${
                     isCurrent
-                      ? "bg-gradient-to-tr from-cyan-500 to-blue-600 text-white font-bold ring-4 ring-cyan-500/20 shadow-lg shadow-cyan-500/40 scale-110"
+                      ? "bg-gradient-to-tr from-cyan-500 to-blue-600 text-[#fff] font-bold ring-4 ring-cyan-500/20 shadow-lg shadow-cyan-500/40 scale-110"
                       : isCompleted
                       ? "bg-slate-800 border border-cyan-500/40 text-cyan-400 group-hover:border-cyan-400"
-                      : "bg-[#0b1022] border border-slate-800 text-slate-400 group-hover:border-slate-700"
+                      : "ink bg-ink border border-slate-800 text-slate-400 group-hover:border-slate-700"
                   }`}
                 >
                   {isCompleted ? <Check className="w-4 h-4 text-cyan-400" /> : <Icon className="w-4 h-4" />}

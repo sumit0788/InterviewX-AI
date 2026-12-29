@@ -53,7 +53,7 @@ export default function PanelAssessmentPage() {
     return () => { mounted = false; };
   }, []);
 
-  return <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+  return <div className="ink max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 text-slate-100">
     <div className="flex items-center justify-between gap-4">
       <Link href="/dashboard" className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/> Dashboard</Link>
       <div className="brand"><span className="brand-mark"><AudioLines size={17}/></span><span>InterviewX <b>AI</b></span></div>

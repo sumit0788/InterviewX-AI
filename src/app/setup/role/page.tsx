@@ -54,7 +54,7 @@ export default function JobRoleSelectionPage() {
   });
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
@@ -107,8 +107,8 @@ export default function JobRoleSelectionPage() {
                 onClick={() => setSelectedRole(role)}
                 className={`cursor-pointer rounded-2xl p-6 transition-all duration-300 relative border ${
                   isSelected
-                    ? "bg-[#0b142e] border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
-                    : "bg-[#080d1e]/80 border-slate-800 hover:border-slate-700 hover:bg-[#091024]"
+                    ? "ink bg-ink border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
+                    : "ink bg-ink/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900"
                 }`}
               >
                 {/* Active Checkmark Pill */}

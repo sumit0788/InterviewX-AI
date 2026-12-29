@@ -40,10 +40,10 @@ function ProgressChart({ points }: { points: DashboardData["summary"]["progress"
   const path = coords.map((point, index) => `${index ? "L" : "M"}${point.x},${point.y}`).join(" ");
   const area = `${path} L ${coords[coords.length - 1].x},${height - bottom} L ${coords[0].x},${height - bottom} Z`;
   return <div className="w-full overflow-hidden"><svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full" role="img" aria-label="Overall scores across completed interview attempts">
-    {[0, 1, 2, 3, 4].map((tick) => { const value = min + range * tick / 4; const y = top + (max - value) * (height - top - bottom) / range; return <g key={tick}><line x1={left} x2={width - right} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="4 4" /><text x={left - 8} y={y + 4} textAnchor="end" fontSize="11" fill="#64748b">{Math.round(value)}</text></g>; })}
+    {[0, 1, 2, 3, 4].map((tick) => { const value = min + range * tick / 4; const y = top + (max - value) * (height - top - bottom) / range; return <g key={tick}><line x1={left} x2={width - right} y1={y} y2={y} stroke="var(--chart-grid)" strokeDasharray="4 4" /><text x={left - 8} y={y + 4} textAnchor="end" fontSize="11" fill="var(--chart-muted)">{Math.round(value)}</text></g>; })}
     <path d={area} fill="url(#scoreFill)"/><defs><linearGradient id="scoreFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#3b82f6" stopOpacity=".2"/><stop offset="100%" stopColor="#3b82f6" stopOpacity="0"/></linearGradient></defs>
-    <path d={path} fill="none" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-    {coords.map((point, index) => <g key={point.id}><circle cx={point.x} cy={point.y} r="5" fill="white" stroke="#2563eb" strokeWidth="3"/><text x={point.x} y={height - 8} textAnchor="middle" fontSize="10" fill="#64748b">{index + 1}</text></g>)}
+    <path d={path} fill="none" stroke="var(--chart-line)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    {coords.map((point, index) => <g key={point.id}><circle cx={point.x} cy={point.y} r="5" fill="var(--chart-surface)" stroke="var(--chart-line)" strokeWidth="3"/><text x={point.x} y={height - 8} textAnchor="middle" fontSize="10" fill="var(--chart-muted)">{index + 1}</text></g>)}
   </svg><div className="flex justify-between px-8 text-[11px] text-slate-500"><span>Earlier attempts</span><span>Most recent</span></div></div>;
 }
 

@@ -192,9 +192,9 @@ export default function ResumeTruthMapPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="ink max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Top Banner: Resume Truth Map Audit Matrix */}
-      <div className="relative rounded-3xl bg-gradient-to-r from-[#0c132f] via-[#091024] to-[#12163b] border border-cyan-500/30 p-6 sm:p-10 shadow-2xl overflow-hidden">
+      <div className="relative rounded-3xl ink bg-ink border border-cyan-500/30 p-6 sm:p-10 shadow-2xl overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
@@ -322,7 +322,7 @@ export default function ResumeTruthMapPage() {
             const statusConfig = {
               Demonstrated: {
                 border: "border-emerald-500/30 hover:border-emerald-500/60",
-                bg: "bg-[#080f24]",
+                bg: "ink bg-ink",
                 badge: "emerald",
                 icon: <CheckCircle2 className="w-4 h-4 text-emerald-400" />,
                 label: "Demonstrated",
@@ -330,7 +330,7 @@ export default function ResumeTruthMapPage() {
               },
               "Partially demonstrated": {
                 border: "border-cyan-500/30 hover:border-cyan-500/60",
-                bg: "bg-[#091128]",
+                bg: "ink bg-ink",
                 badge: "cyan",
                 icon: <AlertTriangle className="w-4 h-4 text-cyan-400" />,
                 label: "Partially Demonstrated",
@@ -338,7 +338,7 @@ export default function ResumeTruthMapPage() {
               },
               "Not yet demonstrated": {
                 border: "border-violet-500/30 hover:border-violet-500/60",
-                bg: "bg-[#0e0c24]",
+                bg: "ink bg-ink",
                 badge: "default",
                 icon: <HelpCircle className="w-4 h-4 text-violet-400" />,
                 label: "Not Yet Demonstrated",
@@ -399,7 +399,7 @@ export default function ResumeTruthMapPage() {
         {/* Right Col: Deep Dive Forensic Inspection Panel */}
         <div className="space-y-4">
           {selectedClaim ? (
-            <Card className="sticky top-6 p-6 border-cyan-500/30 bg-[#080d22] shadow-2xl space-y-5">
+            <Card className="sticky top-6 p-6 border-cyan-500/30 ink bg-ink shadow-2xl space-y-5">
               <CardHeader className="p-0 pb-3 border-b border-slate-800">
                 <div className="flex items-center justify-between">
                   <Badge variant="cyan" className="font-mono text-[10px]">

@@ -34,7 +34,7 @@ function AxisChart({ data }: { data: Extract<AptitudeData, { values: number[] }>
   const x = (index: number) => left + band * (index + 0.5);
   const y = (value: number) => BASE - (value / max) * (BASE - TOP);
   return <>
-    {Array.from({ length: Math.round(max / step) + 1 }, (_, index) => index * step).map((tick) => <g key={tick}><line x1={left} x2={WIDTH - 10} y1={y(tick)} y2={y(tick)} stroke={tick ? "#e8edf3" : "#94a3b8"} /><text x={left - 8} y={y(tick) + 4} textAnchor="end" fontSize="12" fill="#64748b">{tick}</text></g>)}
+    {Array.from({ length: Math.round(max / step) + 1 }, (_, index) => index * step).map((tick) => <g key={tick}><line x1={left} x2={WIDTH - 10} y1={y(tick)} y2={y(tick)} stroke={tick ? "var(--chart-grid)" : "var(--chart-axis)"} /><text x={left - 8} y={y(tick) + 4} textAnchor="end" fontSize="12" fill="var(--chart-muted)">{tick}</text></g>)}
     {data.type === "line" && <polyline points={data.values.map((value, index) => `${x(index)},${y(value)}`).join(" ")} fill="none" stroke={SERIES[0]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
     {data.values.map((value, index) => {
       const top = y(value);
@@ -43,10 +43,10 @@ function AxisChart({ data }: { data: Extract<AptitudeData, { values: number[] }>
         <title>{`${data.labels[index]}: ${value}`}</title>
         <rect x={x(index) - band / 2} y={TOP - 20} width={band} height={BASE - TOP + 46} fill="transparent" />
         {data.type === "line"
-          ? <circle cx={x(index)} cy={top} r="5" fill={SERIES[0]} stroke="#fff" strokeWidth="2" />
+          ? <circle cx={x(index)} cy={top} r="5" fill={SERIES[0]} stroke="var(--chart-surface)" strokeWidth="2" />
           : <path d={`M${x(index) - 12} ${BASE}V${top + 4}q0 -4 4 -4h16q4 0 4 4V${BASE}Z`} fill={SERIES[0]} />}
-        <text x={x(index)} y={top - 10} textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e293b">{value}</text>
-        <text x={x(index)} y={BASE + 20} textAnchor="middle" fontSize="12" fill="#475569">{data.labels[index]}</text>
+        <text x={x(index)} y={top - 10} textAnchor="middle" fontSize="13" fontWeight="600" fill="var(--chart-text)">{value}</text>
+        <text x={x(index)} y={BASE + 20} textAnchor="middle" fontSize="12" fill="var(--chart-muted)">{data.labels[index]}</text>
       </g>;
     })}
   </>;
@@ -64,11 +64,11 @@ function PieChart({ data }: { data: Extract<AptitudeData, { values: number[] }> 
     const [tx, ty] = point(starts[index] + share / 2, 116);
     return <g key={data.labels[index]} onPointerEnter={() => setActive(index)} onPointerLeave={() => setActive(null)} opacity={active !== null && active !== index ? 0.45 : 1} className="transition-opacity">
       <title>{`${data.labels[index]}: ${value}%`}</title>
-      <path d={`M150 130L${x1} ${y1}A100 100 0 ${share > 0.5 ? 1 : 0} 1 ${x2} ${y2}Z`} fill={SERIES[index]} stroke="#fff" strokeWidth="2" />
-      <text x={tx} y={ty + 4} textAnchor={tx > 156 ? "start" : tx < 144 ? "end" : "middle"} fontSize="13" fontWeight="600" fill="#1e293b">{value}%</text>
+      <path d={`M150 130L${x1} ${y1}A100 100 0 ${share > 0.5 ? 1 : 0} 1 ${x2} ${y2}Z`} fill={SERIES[index]} stroke="var(--chart-surface)" strokeWidth="2" />
+      <text x={tx} y={ty + 4} textAnchor={tx > 156 ? "start" : tx < 144 ? "end" : "middle"} fontSize="13" fontWeight="600" fill="var(--chart-text)">{value}%</text>
       <rect x="330" y={36 + index * 34} width="14" height="14" rx="3" fill={SERIES[index]} />
-      <text x="354" y={48 + index * 34} fontSize="14" fill="#334155">{data.labels[index]}</text>
-      <text x="530" y={48 + index * 34} textAnchor="end" fontSize="14" fontWeight="600" fill="#1e293b">{value}%</text>
+      <text x="354" y={48 + index * 34} fontSize="14" fill="var(--chart-text)">{data.labels[index]}</text>
+      <text x="530" y={48 + index * 34} textAnchor="end" fontSize="14" fontWeight="600" fill="var(--chart-text)">{value}%</text>
     </g>;
   })}</>;
 }

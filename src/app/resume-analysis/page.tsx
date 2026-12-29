@@ -90,7 +90,7 @@ export default function ResumeAnalysisPage() {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
@@ -107,7 +107,7 @@ export default function ResumeAnalysisPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Main Upload Dropzone */}
           <div className="md:col-span-2 space-y-4">
-            <div className="relative border-2 border-dashed border-cyan-500/30 hover:border-cyan-400/60 rounded-2xl bg-[#090e23]/70 backdrop-blur-md p-8 text-center transition-all">
+            <div className="relative border-2 border-dashed border-cyan-500/30 hover:border-cyan-400/60 rounded-2xl ink bg-ink/70 backdrop-blur-md p-8 text-center transition-all">
               <input
                 type="file"
                 id="resume-file"

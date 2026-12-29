@@ -12,8 +12,8 @@ const session = (overrides = {}) => ({
   ...overrides,
 });
 
-test("a new interview opens with the planned question and a resumed one does not greet again", () => {
-  assert.match(buildInterviewerInstruction(session(), 180), /then ask: "Tell me about yourself"/);
+test("a new interview opens with a question of its own and a resumed one does not greet again", () => {
+  assert.match(buildInterviewerInstruction(session(), 180), /ask one question of your own that opens the first stage/);
   assert.match(buildInterviewerInstruction(session({ transcript: [{ role: "ai", text: "Hi" }] }), 180), /Do not greet again/);
 });
 
@@ -41,4 +41,27 @@ test("a resume interview opens on the candidate's own work, using the full resum
   assert.match(prompt, /most substantial project or job in their resume/);
   assert.match(prompt, /Resume: "Built CampusCart"/);
   assert.doesNotMatch(prompt, /yearsExperience/);
+});
+
+test("no prepared question sentence reaches the interviewer, only topics and what strong answers show", async () => {
+  const { INTERVIEW_QUESTION_BANK } = await import("../src/lib/planning/question-bank.ts");
+  const planned = INTERVIEW_QUESTION_BANK.filter((item) => item.category === "DSA");
+  const made = session();
+  made.activePlan.rounds = [{ name: "Problem solving", duration: 30, goal: "One problem", questions: planned.map((item) => ({ questionText: item.prompt, technology: item.technology, expectedKeyPoints: item.expectedAnswerPoints, followUpQuestions: item.followUps, category: "DSA" })) }];
+  const prompt = buildInterviewerInstruction(made, 180);
+  for (const item of planned) for (const sentence of [item.prompt, ...item.followUps]) assert.ok(!prompt.includes(sentence), sentence);
+  assert.ok(prompt.includes(planned[0].technology) && prompt.includes(planned[0].expectedAnswerPoints[0]));
+});
+
+test("a system design interview keeps its problem, has no behavioural part and does not close early", async () => {
+  const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.ts");
+  const activePlan = generateSystemDesignPlan({ candidateResume: { candidateName: "Asha" }, jobRoleId: "full-stack", experienceLevelId: "senior", salaryBandId: "10-15 LPA", durationMinutes: 30, interviewMode: "system-design", systemDesignScenarioId: "design-uber" });
+  const start = buildInterviewerInstruction(session({ activePlan }), 180);
+  const later = buildInterviewerInstruction(session({ activePlan, currentRoundIndex: 3, transcript: [{ role: "ai", text: "Hi" }] }), 180);
+  for (const prompt of [start, later]) {
+    assert.match(prompt, /Problem to design: "Design a ride dispatch platform like Uber/);
+    assert.doesNotMatch(prompt, /behavioural/i);
+    assert.doesNotMatch(prompt, /Continue designing/);
+  }
+  assert.ok(activePlan.rounds.every((round) => round.goal));
 });

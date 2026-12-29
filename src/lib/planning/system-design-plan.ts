@@ -7,11 +7,11 @@ export function generateSystemDesignPlan(input: PlannerInput): InterviewPlan {
   const scenario = SYSTEM_DESIGN_SCENARIOS.find((item) => item.id === input.systemDesignScenarioId)
     || SYSTEM_DESIGN_SCENARIOS[daySeed % SYSTEM_DESIGN_SCENARIOS.length];
   const stageDefinitions = [
-    { name: "Requirements and scope", ratio: 15, category: "Functional and non-functional requirements", focus: ["Users and core use cases", "Scale and latency goals", "Explicit assumptions"] },
-    { name: "Capacity estimation", ratio: 20, category: "Capacity estimation", focus: ["Traffic and storage estimates", "Read/write patterns", "Peak versus average load"] },
-    { name: "High-level architecture", ratio: 20, category: "High-level architecture and API design", focus: ["Service boundaries", "Request and event flows", "API contracts"] },
-    { name: "Data, scale, and bottlenecks", ratio: 25, category: "Data design and scalability", focus: ["Data model and indexes", "Caching, queues, or partitioning", "Bottleneck measurement"] },
-    { name: "Reliability and trade-offs", ratio: 20, category: "Failure scenarios and trade-offs", focus: ["Failure handling and recovery", "Consistency and availability choices", "Operational visibility"] },
+    { name: "Requirements and scope", goal: "The candidate turns a vague problem into a scope: who uses it, the few use cases that matter, and measurable goals for scale, latency and availability.", ratio: 15, category: "Functional and non-functional requirements", focus: ["Users and core use cases", "Scale and latency goals", "Explicit assumptions"] },
+    { name: "Capacity estimation", goal: "Rough numbers with stated assumptions: traffic, storage, read and write ratio, peak load, and what those numbers mean for the design.", ratio: 20, category: "Capacity estimation", focus: ["Traffic and storage estimates", "Read/write patterns", "Peak versus average load"] },
+    { name: "High-level architecture", goal: "A complete request path through named components, clear boundaries, the main API calls, and a reason for each component.", ratio: 20, category: "High-level architecture and API design", focus: ["Service boundaries", "Request and event flows", "API contracts"] },
+    { name: "Data, scale, and bottlenecks", goal: "A data model that fits the access patterns, the first bottleneck of their design, and how it grows past that point.", ratio: 25, category: "Data design and scalability", focus: ["Data model and indexes", "Caching, queues, or partitioning", "Bottleneck measurement"] },
+    { name: "Reliability and trade-offs", goal: "What happens when parts of their design fail, how it recovers, which guarantees it gives up and why, and how they would notice a problem.", ratio: 20, category: "Failure scenarios and trade-offs", focus: ["Failure handling and recovery", "Consistency and availability choices", "Operational visibility"] },
   ];
   const allocated = stageDefinitions.map((stage) => Math.max(1, Math.floor(duration * stage.ratio / 100)));
   allocated[allocated.length - 1] += duration - allocated.reduce((total, minutes) => total + minutes, 0);
@@ -30,11 +30,12 @@ export function generateSystemDesignPlan(input: PlannerInput): InterviewPlan {
       id: `system-design-round-${index + 1}`,
       order: index + 1,
       name: stage.name,
+      goal: stage.goal,
       duration: allocated[index],
       questionCount: 1,
       questionCategories: [stage.category],
       difficultyDistribution: { [input.difficulty || "Standard"]: 100 },
-      expectedConcepts: [...scenario.focus, ...stage.focus].slice(0, 6),
+      expectedConcepts: [...stage.focus, ...scenario.focus],
       codingChallengeAllocation: { required: false, type: "None", durationMinutes: 0, focus: "N/A" },
       crisisScenarioAllocation: { required: false, scenarioType: "None", severity: "N/A", durationMinutes: 0, blastRadius: "N/A" },
       evaluationRubrics: roundRubrics,
@@ -65,6 +66,7 @@ export function generateSystemDesignPlan(input: PlannerInput): InterviewPlan {
       difficulty: input.difficulty || "Standard",
       interviewMode: "system-design",
       planSummary: `A ${duration}-minute system design interview covering requirements, estimation, architecture, data, scalability, reliability, and trade-offs for ${scenario.title}.`,
+      caseStudy: { title: scenario.title, prompt: scenario.prompt },
       generatedAt: new Date().toISOString(),
       plannerSource: "interviewx-engine",
     },

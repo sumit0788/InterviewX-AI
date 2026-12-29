@@ -1,6 +1,6 @@
 "use client";
 
-import { nextStep, readAnswer, levelAfter, RECORD_ANSWER, type AnswerNote } from "@/lib/interview-engine/adaptive";
+import { nextStep, openThreads, readAnswer, levelAfter, RECORD_ANSWER, type AnswerNote } from "@/lib/interview-engine/adaptive";
 import { englishOnly } from "@/lib/gemini/english-transcript";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleGenAI } from "@google/genai";
@@ -20,11 +20,10 @@ export interface LiveVoiceConfig {
   currentRoundIndex?: number;
   currentRoundName?: string;
   /** All stages of the interview, used to pace it. */
-  stages?: ReadonlyArray<{ name: string; duration: number; goal?: string }>;
+  stages?: ReadonlyArray<{ name: string; duration: number; goal?: string; questionCategories?: string[] }>;
+  interviewMode?: "technical" | "system-design";
   /** Local time in milliseconds at which the interview ends. */
   deadlineAt?: number | null;
-  currentQuestion?: string;
-  sectionQuestions?: Array<{ questionText: string; category?: string; technology?: string; difficulty?: string; expectedKeyPoints?: string[]; followUpQuestions?: string[] }>;
   askedQuestionTexts?: string[];
   codingRoundActive?: boolean;
   codingRoundScheduled?: boolean;
@@ -129,7 +128,7 @@ export function useGeminiLive(config: LiveVoiceConfig) {
     const latest = configRef.current;
     if (!active || latest.currentRoundIndex === undefined) return false;
     try {
-      active.sendClientContent({ turns: [{ role: "user", parts: [{ text: `The server has moved this same interview into the scheduled section “${latest.currentRoundName || "next section"}”. Its question bank is: ${JSON.stringify(latest.sectionQuestions || [])}. Questions already asked: ${JSON.stringify(latest.askedQuestionTexts || [])}. Current planned question: ${JSON.stringify(latest.currentQuestion || null)}. Move on with a short, natural transition that links to something the candidate already said, then ask one new question suited to how well they have been answering.${latest.interviewType === "resume" ? " Base it on something in their resume you have not covered yet." : ""} Speak English only. Do not restart the interview, mention this message, or change the deadline.` }] }], turnComplete: true });
+      active.sendClientContent({ turns: [{ role: "user", parts: [{ text: `The server has moved this same interview into the scheduled section “${latest.currentRoundName || "next section"}”. Its goal: ${JSON.stringify(latest.stages?.[latest.currentRoundIndex]?.goal || "")}. Questions already asked: ${JSON.stringify(latest.askedQuestionTexts || [])}. Things the candidate mentioned that you have not explored: ${JSON.stringify(openThreads(answerNotesRef.current))}. Move on with a short, natural transition that links to something the candidate already said, then ask one new question of your own that serves this goal and suits how well they have been answering.${latest.interviewType === "resume" ? " Base it on something in their resume you have not covered yet." : ""} Speak English only. Do not restart the interview, mention this message, or change the deadline.` }] }], turnComplete: true });
       pendingSectionInstructionRef.current = false;
       return true;
     } catch { return false; }
@@ -167,8 +166,8 @@ export function useGeminiLive(config: LiveVoiceConfig) {
 
   /** Answer the interviewer's private grade at once, and save it in the background. */
   const gradeAnswer = useCallback((args: unknown): Record<string, unknown> => {
-    const { sessionId, sessionToken, stages, deadlineAt } = configRef.current;
-    const answer = readAnswer(args);
+    const { sessionId, sessionToken, stages, deadlineAt, interviewMode } = configRef.current;
+    const answer = readAnswer(args, interviewMode);
     if (!stages?.length) return { advice: "Continue with the next question." };
     const total = stages.reduce((sum, stage) => sum + stage.duration, 0) * 60;
     const elapsedSeconds = deadlineAt ? total - (deadlineAt - Date.now()) / 1000 : 0;
@@ -177,7 +176,8 @@ export function useGeminiLive(config: LiveVoiceConfig) {
     const stageNow = observedStageRef.current ?? 0;
     // The answer belongs to the stage in which its question was asked.
     if (answer) notes.push({ ...answer, level, round: stageNow, atSeconds: Math.round(elapsedSeconds) });
-    const step = nextStep({ stages, start: startLevelRef.current, notes, elapsedSeconds, stageNow });
+    const step = nextStep({ stages, start: startLevelRef.current, notes, elapsedSeconds, stageNow, mode: interviewMode, answered: Boolean(answer) });
+    if (answer) notes[notes.length - 1].move = step.next_move;
     observedStageRef.current = Math.max(0, stages.findIndex((stage) => stage.name === step.stage));
     pendingSectionInstructionRef.current = false;
     if (answer && sessionId && sessionToken) {
@@ -185,7 +185,7 @@ export function useGeminiLive(config: LiveVoiceConfig) {
         const response = await fetch("/api/interview/session/answer", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionToken}` },
-          body: JSON.stringify({ sessionId, answer: { ...answer, level } }),
+          body: JSON.stringify({ sessionId, answer: { ...answer, level, move: step.next_move } }),
         });
         if (!response.ok) console.warn("[interview] An answer note could not be saved", response.status);
       }).catch(() => console.warn("[interview] An answer note could not be saved"));

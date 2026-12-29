@@ -264,7 +264,7 @@ export default function CrisisSimulationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030611] text-slate-100 pb-20">
+    <div className="min-h-screen ink bg-ink text-slate-100 pb-20">
       {/* ------------------------------------------------------------- */}
       {/* TOP HIGH-ALERT INCIDENT BANNER */}
       {/* ------------------------------------------------------------- */}
@@ -344,7 +344,7 @@ export default function CrisisSimulationPage() {
         </div>
 
         {/* Dynamic AI Interviewer Event Stream Banner */}
-        <div className="p-3.5 rounded-xl bg-[#070c22] border border-cyan-500/30 flex items-start gap-3 shadow-lg">
+        <div className="p-3.5 rounded-xl ink bg-ink border border-cyan-500/30 flex items-start gap-3 shadow-lg">
           <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5">
             <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
           </div>
@@ -445,9 +445,9 @@ export default function CrisisSimulationPage() {
         {/* ------------------------------------------------------------- */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Interactive Shell (2 Cols) */}
-          <div className="lg:col-span-2 rounded-2xl bg-[#050814] border border-cyan-500/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[460px]">
+          <div className="lg:col-span-2 rounded-2xl ink bg-ink border border-cyan-500/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[460px]">
             {/* Terminal Header */}
-            <div className="bg-[#090e24] px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
+            <div className="ink bg-ink px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
                 <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
@@ -481,7 +481,7 @@ export default function CrisisSimulationPage() {
             </div>
 
             {/* Terminal Command Input */}
-            <div className="p-3 bg-[#080d1e] border-t border-slate-800 flex items-center gap-2">
+            <div className="p-3 ink bg-ink border-t border-slate-800 flex items-center gap-2">
               <span className="text-cyan-400 font-mono font-bold">$</span>
               <input
                 type="text"
@@ -507,7 +507,7 @@ export default function CrisisSimulationPage() {
           {/* Right Col: Investigation Tools & Possible Solutions */}
           <div className="space-y-4">
             {/* Quick Investigation Tools */}
-            <Card className="border-cyan-500/30 bg-[#070b20]">
+            <Card className="border-cyan-500/30 ink bg-ink">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm text-cyan-300 flex items-center gap-2">
                   <Search className="w-4 h-4 text-cyan-400" />
@@ -534,7 +534,7 @@ export default function CrisisSimulationPage() {
             </Card>
 
             {/* Playbook Solutions */}
-            <Card className="border-rose-500/30 bg-[#090a1f]">
+            <Card className="border-rose-500/30 ink bg-ink">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm text-rose-300 flex items-center gap-2">
                   <Flame className="w-4 h-4 text-rose-400" />
@@ -600,8 +600,8 @@ export default function CrisisSimulationPage() {
       {/* CANDIDATE DECISION EXPLANATION & EVALUATION MODAL */}
       {/* ------------------------------------------------------------- */}
       {showExplanationModal && (
-        <div className="fixed inset-0 z-50 bg-[#02040b]/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-w-2xl w-full bg-[#080d22] border border-cyan-500/40 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 ink bg-ink/90 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="max-w-2xl w-full ink bg-ink border border-cyan-500/40 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
             {!evaluationResult ? (
               <div className="space-y-5">
                 <div className="flex items-start justify-between">

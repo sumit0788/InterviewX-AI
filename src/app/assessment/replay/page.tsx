@@ -251,7 +251,7 @@ export default function InterviewReplayPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="ink max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -284,7 +284,7 @@ export default function InterviewReplayPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Synchronized Dual Video Screen & Audio Waveform */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="relative rounded-2xl bg-[#050814] border border-cyan-500/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[440px] p-6">
+          <div className="relative rounded-2xl ink bg-ink border border-cyan-500/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[440px] p-6">
             {/* Top Playback Banner */}
             <div className="flex items-center justify-between text-xs z-10">
               <div className="flex items-center gap-2">
@@ -422,7 +422,7 @@ export default function InterviewReplayPage() {
           </div>
 
           {/* Synchronized Full Transcript Stream */}
-          <Card className="border-cyan-500/20 bg-[#070b1e]/90 p-4 space-y-3">
+          <Card className="border-cyan-500/20 ink bg-ink/90 p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <span className="font-bold text-white text-xs flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
@@ -490,7 +490,7 @@ export default function InterviewReplayPage() {
 
         {/* Right Col: Evidence-Linked Key Moments & Alternative Rewrites */}
         <div className="space-y-4">
-          <Card className="border-cyan-500/20 bg-[#080d22]">
+          <Card className="border-cyan-500/20 ink bg-ink">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2 text-white">
                 <Clock className="w-4 h-4 text-cyan-400" />
@@ -535,7 +535,7 @@ export default function InterviewReplayPage() {
 
           {/* AI Recommended Answer Rewrite Box */}
           {activeMarker.suggestedImprovement && (
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0c1638] to-[#091024] border border-violet-500/40 space-y-2 shadow-xl">
+            <div className="p-4 rounded-2xl ink bg-ink border border-violet-500/40 space-y-2 shadow-xl">
               <div className="text-xs font-mono font-bold text-violet-300 flex items-center gap-1.5 uppercase">
                 <Sparkles className="w-3.5 h-3.5 text-violet-400" />
                 Staff-Level Coaching Alternative

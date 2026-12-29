@@ -11,7 +11,7 @@ export default function SalaryPackagePage() {
   const { selectedSalary, setSelectedSalary, selectedRole } = useInterview();
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
       <div className="mx-auto max-w-5xl space-y-8 px-4 pt-8 sm:px-6 lg:px-8">
         <header className="space-y-3 text-center">
@@ -29,7 +29,7 @@ export default function SalaryPackagePage() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setSelectedSalary(option)}
-                className={`rounded-2xl border p-5 text-left transition-colors ${selected ? "border-cyan-400 bg-[#0b142f] ring-1 ring-cyan-400/50" : "border-slate-800 bg-[#080d1e]/80 hover:border-slate-600"}`}
+                className={`rounded-2xl border p-5 text-left transition-colors ${selected ? "border-cyan-400 ink bg-ink ring-1 ring-cyan-400/50" : "border-slate-800 ink bg-ink/80 hover:border-slate-600"}`}
               >
                 <span className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-2xl font-bold text-white"><IndianRupee size={20} className="text-cyan-300" />{option.bracket}</span>

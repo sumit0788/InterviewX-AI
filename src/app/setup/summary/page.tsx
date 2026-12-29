@@ -177,7 +177,7 @@ export default function InterviewSummaryPage() {
   const calculatedTotal = activePlan?.rounds.reduce((acc, r) => acc + r.duration, 0) || selectedDuration.minutes;
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
@@ -192,7 +192,7 @@ export default function InterviewSummaryPage() {
 
         {/* Configuration Overview Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#090f24] border border-cyan-500/30 space-y-1">
+          <div className="p-4 rounded-2xl ink bg-ink border border-cyan-500/30 space-y-1">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
               <span>TARGET ROLE</span>
               <Link href="/setup/role" className="text-cyan-400 hover:underline">Edit</Link>
@@ -201,7 +201,7 @@ export default function InterviewSummaryPage() {
             <div className="text-xs text-cyan-300 font-mono">{selectedRole.difficulty} Tier</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#090f24] border border-cyan-500/30 space-y-1">
+          <div className="p-4 rounded-2xl ink bg-ink border border-cyan-500/30 space-y-1">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
               <span>SENIORITY & SCRUTINY</span>
               <Link href="/setup/experience" className="text-cyan-400 hover:underline">Edit</Link>
@@ -210,7 +210,7 @@ export default function InterviewSummaryPage() {
             <div className="text-xs text-cyan-300 font-mono">{selectedExperience.scrutinyLevel}</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#090f24] border border-cyan-500/30 space-y-1">
+          <div className="p-4 rounded-2xl ink bg-ink border border-cyan-500/30 space-y-1">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
               <span>TARGET PACKAGE</span>
               <Link href="/setup/package" className="text-cyan-400 hover:underline">Edit</Link>
@@ -220,7 +220,7 @@ export default function InterviewSummaryPage() {
             <div className="text-xs text-slate-400">{selectedInterviewMode === "system-design" ? "System design" : "Technical"} · {selectedDifficulty}</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#090f24] border border-cyan-500/30 space-y-1">
+          <div className="p-4 rounded-2xl ink bg-ink border border-cyan-500/30 space-y-1">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
               <span>ENFORCED DURATION</span>
               <Link href="/setup/duration" className="text-cyan-400 hover:underline">Edit</Link>
@@ -233,7 +233,7 @@ export default function InterviewSummaryPage() {
         </div>
 
         {/* Structured Gemini Interview Plan Section */}
-        <Card className="border-cyan-500/40 bg-gradient-to-br from-[#080e22] via-[#091129] to-[#0d163a] shadow-2xl">
+        <Card className="border-cyan-500/40 ink bg-ink shadow-2xl">
           <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
             <div>
               <div className="flex items-center gap-2">
@@ -323,13 +323,13 @@ export default function InterviewSummaryPage() {
                     ))}
                   </div>
 
-                  {/* Sample Question Preview */}
-                  {round.questions && round.questions[0] && (
+                  {/* Questions are written during the interview, so only the aim of the stage is known now. */}
+                  {round.goal && (
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs space-y-1">
                       <div className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">
-                        Tailored Question Sample
+                        What this stage looks for
                       </div>
-                      <p className="text-slate-200 italic">&quot;{round.questions[0].questionText}&quot;</p>
+                      <p className="text-slate-200">{round.goal}</p>
                     </div>
                   )}
 
@@ -460,7 +460,7 @@ export default function InterviewSummaryPage() {
             </Card>
 
             {/* Google Gemini AI Diagnostics Card */}
-            <Card className="border-cyan-500/40 bg-gradient-to-br from-[#0a1128] to-[#070b18]">
+            <Card className="border-cyan-500/40 ink bg-ink">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-base flex items-center gap-2 text-cyan-300">

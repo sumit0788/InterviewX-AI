@@ -68,6 +68,8 @@ export interface InterviewPlan {
     difficulty: string;
     interviewMode: "technical" | "system-design";
     planSummary: string;
+    /** The problem of a system design interview. */
+    caseStudy?: { title: string; prompt: string };
     /** Resume facts the live interviewer may ground its questions in. */
     candidateContext?: {
       currentRole: string;

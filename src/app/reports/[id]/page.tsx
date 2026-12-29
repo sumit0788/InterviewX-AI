@@ -150,7 +150,7 @@ function IndividualReportContent() {
           <h4 className="mt-4 text-sm font-semibold">Public test results</h4><div className="mt-2 flex flex-wrap gap-2">{submission.public_test_results.map((test) => <span key={test.index} className={`rounded-full px-2.5 py-1 text-xs ${test.passed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}`}>Test {test.index}: {test.status}</span>)}</div>
           <p className="mt-3 text-xs text-slate-500">Hidden test inputs and expected outputs remain private.</p><div className="mt-2 flex flex-wrap gap-2">{submission.hidden_test_results.map((test) => <span key={test.index} className={`rounded-full px-2.5 py-1 text-xs ${test.passed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}`}>Test {test.index}: {test.status}</span>)}</div>
           {submission.qualitative_feedback?.message && <div className="mt-4 rounded-lg bg-blue-50 p-4 text-sm text-blue-950"><h4 className="font-semibold">Gemini assessment</h4><p className="mt-2">{submission.qualitative_feedback.message}</p></div>}
-          <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold text-slate-800">View submitted code</summary><pre className="mt-3 max-h-[400px] overflow-auto rounded-xl bg-slate-950 p-4 text-xs text-slate-100"><code>{submission.submitted_code}</code></pre></details>
+          <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold text-slate-800">View submitted code</summary><pre className="mt-3 max-h-[400px] overflow-auto always-dark rounded-xl bg-slate-950 p-4 text-xs text-slate-100"><code>{submission.submitted_code}</code></pre></details>
         </>}
       </article>; })}
     </section>}

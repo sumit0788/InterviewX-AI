@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BarChart3, Brain, ChevronDown, ClipboardList, Code2, KeyRound, LogOut, Menu, PlaySquare, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
   { label: "Dashboard", href: "/dashboard", icon: BarChart3 },
@@ -57,6 +58,7 @@ export default function Navbar() {
         </nav>
 
         <div className="relative flex items-center gap-2">
+          <ThemeToggle />
           {!loading && user ? <>
             <button type="button" onClick={() => setProfileOpen((open) => !open)} className="flex items-center gap-2 rounded-full p-1 pr-2 text-sm text-slate-700 hover:bg-slate-100" aria-expanded={profileOpen} aria-label="Open user profile menu">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">{initials}</span>

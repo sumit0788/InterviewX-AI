@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GeminiService } from "@/lib/gemini";
-import { RECORD_ANSWER_TOOL } from "@/lib/interview-engine/adaptive";
+import { recordAnswerTool } from "@/lib/interview-engine/adaptive";
 import { buildInterviewerInstruction } from "@/lib/interview-engine/interviewer-prompt";
 import { InterviewSessionError, InterviewSessionManager } from "@/lib/interview-engine/session-manager";
 
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     const result = await GeminiService.createLiveEphemeralToken({
       systemInstruction,
       voiceName,
-      functions: [RECORD_ANSWER_TOOL],
+      functions: [recordAnswerTool(session.activePlan.planMetadata.interviewMode)],
       uses: 10,
       expireMinutes: Math.min(Math.max(session.totalDurationMinutes + 15, 30), 120),
     });

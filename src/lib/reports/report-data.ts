@@ -1,4 +1,4 @@
-import { ANSWER_AREAS, LEVELS, levelAfter, type AnswerNote } from "../interview-engine/adaptive.ts";
+import { areasFor, LEVELS, levelAfter, type AnswerNote, type Move } from "../interview-engine/adaptive.ts";
 
 const categoryWeights = {
   "Communication Skills": 15,
@@ -80,7 +80,7 @@ export interface InterviewReportRecord {
   sectionScores: Array<{ sectionName: string; score: number; evidence: string[] }>;
   findings: Array<{ question: string; answerEvidence: string; gap: string; conceptToReview: string; recommendedPractice: string }>;
   /** How the interview adapted: the interviewer's grade of each answer, in order. */
-  answers: Array<{ stage: string; area: string; skill: string; score: number; level: number; levelName: string; evidence: string; gap: string; atSeconds: number }>;
+  answers: Array<{ stage: string; area: string; skill: string; score: number; level: number; levelName: string; evidence: string; gap: string; atSeconds: number; /** Where the next question came from, and why. */ next: { move: Move; canFollowUp: boolean | null; why: string; thread: string } | null }>;
   areas: Array<{ name: string; score: number | null; answers: number }>;
   finalLevel: { level: number; name: string } | null;
   turns: Array<{ id: string; role: string; speaker: string; text: string; timestamp: string }>;
@@ -177,8 +177,8 @@ export function toInterviewReport(row: SessionRow): InterviewReportRecord {
         ? [{ question: item.question, answerEvidence: item.answerEvidence, gap: item.gap || "", conceptToReview: item.conceptToReview || "", recommendedPractice: item.recommendedPractice || "" }]
         : []
     ).slice(0, 12),
-    answers: notes.map((note) => ({ stage: state.activePlan?.rounds?.[note.round]?.name || "", area: note.area, skill: note.skill, score: note.score, level: note.level, levelName: LEVELS[note.level - 1]?.name || "", evidence: note.evidence || "", gap: note.gap || "", atSeconds: note.atSeconds || 0 })),
-    areas: notes.length ? ANSWER_AREAS.map((name) => { const own = notes.filter((note) => note.area === name); return { name, answers: own.length, score: own.length ? Math.round(own.reduce((sum, note) => sum + note.score, 0) / own.length * 10) / 10 : null }; }) : [],
+    answers: notes.map((note) => ({ stage: state.activePlan?.rounds?.[note.round]?.name || "", area: note.area, skill: note.skill, score: note.score, level: note.level, levelName: LEVELS[note.level - 1]?.name || "", evidence: note.evidence || "", gap: note.gap || "", atSeconds: note.atSeconds || 0, next: note.move ? { move: note.move, canFollowUp: note.canFollowUp ?? null, why: note.why || "", thread: note.thread || "" } : null })),
+    areas: notes.length ? areasFor(interviewMode).map((name) => { const own = notes.filter((note) => note.area === name); return { name, answers: own.length, score: own.length ? Math.round(own.reduce((sum, note) => sum + note.score, 0) / own.length * 10) / 10 : null }; }) : [],
     finalLevel: notes.length ? (() => { const level = levelAfter(state.startLevel || notes[0].level, notes.map((note) => note.score)); return { level, name: LEVELS[level - 1].name }; })() : null,
     turns: (Array.isArray(state.transcript) ? state.transcript : []).map((turn, index) => ({
       id: turn.id || `${row.session_id}-${index}`,

@@ -24,7 +24,7 @@ export default function ExperienceLevelPage() {
   const { selectedExperience, setSelectedExperience, selectedRole } = useInterview();
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
@@ -47,8 +47,8 @@ export default function ExperienceLevelPage() {
                 onClick={() => setSelectedExperience(tier)}
                 className={`cursor-pointer rounded-2xl p-6 transition-all duration-300 border relative ${
                   isSelected
-                    ? "bg-[#0c142e] border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
-                    : "bg-[#080d1e]/80 border-slate-800 hover:border-slate-700 hover:bg-[#091024]"
+                    ? "ink bg-ink border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
+                    : "ink bg-ink/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4 mb-3">
@@ -92,7 +92,7 @@ export default function ExperienceLevelPage() {
         </div>
 
         {/* Dynamic Simulation Scrutiny Impact Card */}
-        <Card className="border-cyan-500/30 bg-gradient-to-br from-slate-950 via-[#0a1024] to-slate-950">
+        <Card className="border-cyan-500/30 ink bg-ink">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2 text-white">
               <Sliders className="w-4 h-4 text-cyan-400" />

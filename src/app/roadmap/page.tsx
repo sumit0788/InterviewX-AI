@@ -105,9 +105,9 @@ export default function PersonalizedRoadmapPage() {
   const progressPercent = Math.round((completedCount / items.length) * 100);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="ink max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Top Banner */}
-      <div className="relative rounded-3xl bg-gradient-to-r from-[#0c1432] via-[#091024] to-[#141940] border border-cyan-500/30 p-6 sm:p-10 shadow-2xl">
+      <div className="relative rounded-3xl ink bg-ink border border-cyan-500/30 p-6 sm:p-10 shadow-2xl">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
@@ -169,7 +169,7 @@ export default function PersonalizedRoadmapPage() {
                   className={`p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
                     item.completed
                       ? "bg-slate-900/40 border-slate-800/80 opacity-75"
-                      : "bg-[#090e24] border-cyan-500/20 hover:border-cyan-500/40 shadow-lg"
+                      : "ink bg-ink border-cyan-500/20 hover:border-cyan-500/40 shadow-lg"
                   }`}
                 >
                   <div className="space-y-3">

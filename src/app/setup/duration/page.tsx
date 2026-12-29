@@ -24,7 +24,7 @@ export default function DurationSelectionPage() {
   const { selectedDuration, setSelectedDuration, selectedRole } = useInterview();
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="ink min-h-screen pb-20">
       <SetupStepper />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
@@ -47,8 +47,8 @@ export default function DurationSelectionPage() {
                 onClick={() => setSelectedDuration(dur)}
                 className={`cursor-pointer rounded-2xl p-6 transition-all duration-300 border relative ${
                   isSelected
-                    ? "bg-[#0b142f] border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
-                    : "bg-[#080d1e]/80 border-slate-800 hover:border-slate-700 hover:bg-[#091024]"
+                    ? "ink bg-ink border-cyan-400 shadow-xl shadow-cyan-500/20 ring-1 ring-cyan-400/50"
+                    : "ink bg-ink/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4 mb-3">

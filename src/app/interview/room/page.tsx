@@ -12,6 +12,7 @@ import { CodingInterviewWorkspace, type CodingRoundReturn } from "@/app/intervie
 import { codingContinuationInstruction, isCodingRound, shouldAutoOpenCodingWorkspace } from "@/lib/coding/round-transition";
 import { remainingInterviewSeconds } from "@/lib/planning/section-schedule";
 import SystemDesignBoard from "@/components/interview/SystemDesignBoard";
+import ThemeToggle from "@/components/ThemeToggle";
 import EnvironmentMonitor from "@/components/monitoring/EnvironmentMonitor";
 
 type SessionSnapshot = {
@@ -46,7 +47,6 @@ export default function VideoInterviewRoomPage() {
   const [sessionStatus, setSessionStatus] = useState<SessionSnapshot["status"] | "initializing" | "error">("initializing");
   const [sessionPlan, setSessionPlan] = useState<SessionSnapshot["activePlan"] | null>(null);
   const [currentRoundIndex, setCurrentRoundIndex] = useState(0);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [askedQuestionTexts, setAskedQuestionTexts] = useState<string[]>([]);
   const [completedCodingRoundIndices, setCompletedCodingRoundIndices] = useState<number[]>([]);
   const [codingRoundActivation, setCodingRoundActivation] = useState<SessionSnapshot["codingRoundActivation"]>(null);
@@ -97,10 +97,9 @@ export default function VideoInterviewRoomPage() {
     voiceName: "Aoede",
     currentRoundIndex: activeRoundIndex,
     currentRoundName: activeRound?.name,
-    currentQuestion: activeRound?.questions?.[currentQuestionIndex]?.questionText,
     stages: sessionPlan?.rounds,
     deadlineAt,
-    sectionQuestions: activeRound?.questions || [],
+    interviewMode: sessionPlan?.planMetadata.interviewMode,
     askedQuestionTexts,
     codingRoundActive,
     codingRoundScheduled: false,
@@ -232,7 +231,6 @@ export default function VideoInterviewRoomPage() {
             setSessionToken(savedToken);
             setSessionPlan(session.activePlan);
             setCurrentRoundIndex(session.currentRoundIndex || 0);
-            setCurrentQuestionIndex(session.currentQuestionIndex ?? 0);
             setAskedQuestionTexts(session.askedQuestionTexts || []);
             setCompletedCodingRoundIndices(session.completedCodingRoundIndices || []);
             setCodingRoundActivation(session.codingRoundActivation?.mode === "scheduled" ? session.codingRoundActivation : null);
@@ -283,7 +281,6 @@ export default function VideoInterviewRoomPage() {
         setSessionToken(data.sessionToken);
         setSessionPlan(session.activePlan);
         setCurrentRoundIndex(session.currentRoundIndex || 0);
-        setCurrentQuestionIndex(session.currentQuestionIndex ?? 0);
         setAskedQuestionTexts(session.askedQuestionTexts || []);
         setCompletedCodingRoundIndices(session.completedCodingRoundIndices || []);
         setCodingRoundActivation(session.codingRoundActivation?.mode === "scheduled" ? session.codingRoundActivation : null);
@@ -355,7 +352,6 @@ export default function VideoInterviewRoomPage() {
         setSessionStatus(session.status);
         setSessionPlan(session.activePlan);
         setCurrentRoundIndex(session.currentRoundIndex || 0);
-        setCurrentQuestionIndex(session.currentQuestionIndex ?? 0);
         setAskedQuestionTexts(session.askedQuestionTexts || []);
         setCompletedCodingRoundIndices(session.completedCodingRoundIndices || []);
         setCodingRoundActivation(session.codingRoundActivation?.mode === "scheduled" ? session.codingRoundActivation : null);
@@ -472,7 +468,6 @@ export default function VideoInterviewRoomPage() {
       const session = result.session as SessionSnapshot;
       setSessionPlan(session.activePlan);
       setCurrentRoundIndex(session.currentRoundIndex);
-      setCurrentQuestionIndex(session.currentQuestionIndex ?? 0);
       setAskedQuestionTexts(session.askedQuestionTexts || []);
       setCompletedCodingRoundIndices(session.completedCodingRoundIndices || []);
       setCodingRoundActivation(session.codingRoundActivation?.mode === "scheduled" ? session.codingRoundActivation : null);
@@ -486,7 +481,6 @@ export default function VideoInterviewRoomPage() {
           const { session, serverNow } = await response.json() as { session: SessionSnapshot; serverNow?: number };
           setSessionPlan(session.activePlan);
           setCurrentRoundIndex(session.currentRoundIndex);
-          setCurrentQuestionIndex(session.currentQuestionIndex ?? 0);
           setAskedQuestionTexts(session.askedQuestionTexts || []);
           setCompletedCodingRoundIndices(session.completedCodingRoundIndices || []);
           setCodingRoundActivation(session.codingRoundActivation?.mode === "scheduled" ? session.codingRoundActivation : null);
@@ -592,13 +586,14 @@ export default function VideoInterviewRoomPage() {
   const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
 
   return (
-    <div className={`flex dark-scroll min-h-dvh flex-col bg-[#10141c] text-slate-200 [color-scheme:dark] ${isSystemDesign ? "" : "lg:h-dvh lg:min-h-[640px]"}`}>
+    <div className={`ink flex min-h-dvh flex-col bg-room text-slate-200 ${isSystemDesign ? "" : "lg:h-dvh lg:min-h-[640px]"}`}>
       <header className="shrink-0 border-b border-white/10 px-4 pb-3 pt-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <div className="min-w-0"><h1 className="truncate text-base font-semibold text-white">{roomTitle} interview</h1><p className="truncate text-sm text-slate-400">{levelTitle}{sessionPlan?.planMetadata.salaryBand || selectedSalary.bracket ? `, ${sessionPlan?.planMetadata.salaryBand || selectedSalary.bracket}` : ""}</p></div>
           <div className="ml-auto flex items-center gap-4">
+            <ThemeToggle className="text-slate-300 hover:bg-white/10 hover:text-white" />
             <p className="text-right"><span className="block text-xs text-slate-400">{sessionStatus === "waiting" ? "Starts when you join" : sessionStatus === "in_progress" ? "Time left" : roomState}</span><span className={`block font-mono text-xl font-semibold tabular-nums ${lowTime ? "text-amber-300" : "text-white"}`}>{mmss(remainingSeconds)}</span></p>
-            <button type="button" disabled={sessionStatus === "completed" || sessionStatus === "concluding" || sessionStatus === "initializing"} onClick={() => void handleEndInterview()} className={`inline-flex h-10 items-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-50 ${focusRing}`}><PhoneOff size={16} />End interview</button>
+            <button type="button" disabled={sessionStatus === "completed" || sessionStatus === "concluding" || sessionStatus === "initializing"} onClick={() => void handleEndInterview()} className={`inline-flex h-10 items-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-semibold text-[#fff] hover:bg-red-500 disabled:opacity-50 ${focusRing}`}><PhoneOff size={16} />End interview</button>
           </div>
         </div>
         {started && rounds.length > 0 && <ol className="mt-3 flex gap-1.5" aria-label="Interview stages">{rounds.map((round, index) => { const done = index < activeRoundIndex, current = index === activeRoundIndex; return <li key={round.id} aria-current={current ? "step" : undefined} className="min-w-0" style={{ flexGrow: Math.max(round.duration, 4), flexBasis: 0 }}><div className={`h-1 rounded-full ${done ? "bg-blue-400/60" : current ? "bg-blue-400" : "bg-white/15"}`} /><p className={`mt-1.5 hidden truncate text-xs md:block ${current ? "font-semibold text-white" : "text-slate-400"}`}>{round.name}{done && <span className="sr-only"> finished</span>}</p></li>; })}</ol>}
@@ -610,7 +605,7 @@ export default function VideoInterviewRoomPage() {
           {roomError && <p role="alert" className="rounded-lg border border-rose-400/40 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">{roomError}</p>}
           {codingResultNotice && <p role="status" className="rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">Coding submission recorded. {codingResultNotice}</p>}
           <div className={`grid min-h-0 flex-1 gap-3 sm:grid-cols-2 ${isSystemDesign ? "sm:h-[440px] sm:flex-none" : ""}`}>
-            <div className="relative min-h-[300px] overflow-hidden rounded-xl bg-slate-950 sm:min-h-[260px]">
+            <div className="always-dark relative min-h-[300px] overflow-hidden rounded-xl bg-slate-950 sm:min-h-[260px]">
               {faceStatus !== "unavailable" && <>
                 <video ref={faceVideoRef} autoPlay playsInline className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${faceStatus === "live" ? "opacity-100" : "opacity-0"}`} />
                 <audio ref={faceAudioRef} autoPlay />
@@ -619,7 +614,7 @@ export default function VideoInterviewRoomPage() {
               </>}
               {faceStatus === "unavailable" && <RealisticInterviewer name="InterviewX AI" state={avatarState} candidateSpeaking={gemini.voiceState === "listening" && Boolean(gemini.candidateCaptions)} speechOutput={gemini.speechOutput} audioLevel={gemini.outputLevel} />}
             </div>
-            <div className="relative min-h-[260px] overflow-hidden rounded-xl bg-slate-900">
+            <div className="always-dark relative min-h-[260px] overflow-hidden rounded-xl bg-slate-900">
               {candidateStream && <video ref={candidateVideoRef} autoPlay muted playsInline className={`absolute inset-0 h-full w-full -scale-x-100 object-cover ${cameraEnabled ? "" : "hidden"}`} />}
               {(!candidateStream || !cameraEnabled) && <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><CameraOff size={28} className="mx-auto text-slate-500" /><p className="mt-3 text-sm text-slate-300">{candidateStream ? "Your camera is off" : "You will see yourself here"}</p></div></div>}
               <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-slate-950/70 px-2.5 py-1 text-xs text-white">{candidateStream && microphoneIsMuted && <MicOff size={12} />}You{candidateStream && microphoneIsMuted ? ", muted" : ""}</span>
@@ -631,10 +626,10 @@ export default function VideoInterviewRoomPage() {
 
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 pb-1">
             {candidateStream && !canStart && <>
-              <button type="button" onClick={toggleMicrophone} disabled={codingRoundActive} aria-pressed={microphoneIsMuted} className={`inline-flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold disabled:opacity-60 ${focusRing} ${microphoneIsMuted ? "bg-amber-300 text-slate-950 hover:bg-amber-200" : "bg-white/10 text-white hover:bg-white/20"}`}>{microphoneIsMuted ? <MicOff size={18} /> : <Mic size={18} />}{codingRoundActive ? "Mic paused for coding" : microphoneIsMuted ? "Unmute" : "Mute"}</button>
-              <button type="button" onClick={toggleCamera} aria-pressed={!cameraEnabled} className={`inline-flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold ${focusRing} ${cameraEnabled ? "bg-white/10 text-white hover:bg-white/20" : "bg-amber-300 text-slate-950 hover:bg-amber-200"}`}>{cameraEnabled ? <Camera size={18} /> : <CameraOff size={18} />}{cameraEnabled ? "Turn camera off" : "Turn camera on"}</button>
+              <button type="button" onClick={toggleMicrophone} disabled={codingRoundActive} aria-pressed={microphoneIsMuted} className={`inline-flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold disabled:opacity-60 ${focusRing} ${microphoneIsMuted ? "bg-amber-300 text-[#020617] hover:bg-amber-200" : "bg-white/10 text-white hover:bg-white/20"}`}>{microphoneIsMuted ? <MicOff size={18} /> : <Mic size={18} />}{codingRoundActive ? "Mic paused for coding" : microphoneIsMuted ? "Unmute" : "Mute"}</button>
+              <button type="button" onClick={toggleCamera} aria-pressed={!cameraEnabled} className={`inline-flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold ${focusRing} ${cameraEnabled ? "bg-white/10 text-white hover:bg-white/20" : "bg-amber-300 text-[#020617] hover:bg-amber-200"}`}>{cameraEnabled ? <Camera size={18} /> : <CameraOff size={18} />}{cameraEnabled ? "Turn camera off" : "Turn camera on"}</button>
             </>}
-            {started && canStart && sessionStatus === "in_progress" && <button type="button" onClick={() => void startGeminiInterview()} disabled={startingInterview} className={`inline-flex h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60 ${focusRing}`}>{startingInterview && <LoaderCircle size={17} className="animate-spin" />}{startingInterview ? "Connecting" : "Rejoin the interview"}</button>}
+            {started && canStart && sessionStatus === "in_progress" && <button type="button" onClick={() => void startGeminiInterview()} disabled={startingInterview} className={`inline-flex h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-[#fff] hover:bg-blue-500 disabled:opacity-60 ${focusRing}`}>{startingInterview && <LoaderCircle size={17} className="animate-spin" />}{startingInterview ? "Connecting" : "Rejoin the interview"}</button>}
             {(gemini.voiceState === "connecting" || gemini.voiceState === "reconnecting") && <span role="status" className="inline-flex items-center gap-2 text-sm text-slate-300"><LoaderCircle size={16} className="animate-spin" />{liveStateLabel}</span>}
           </div>
           {(mediaError || gemini.connectionError || codingEntryMessage) && <p role="alert" className="shrink-0 text-center text-sm text-rose-200">{mediaError || gemini.connectionError || codingEntryMessage}</p>}
@@ -656,14 +651,14 @@ export default function VideoInterviewRoomPage() {
         </aside> : <aside className="self-start rounded-xl border border-white/10 bg-white/5 p-5 lg:max-h-full lg:overflow-y-auto">
           <h2 className="text-lg font-semibold text-white">Before you start</h2>
           <ul className="mt-3 space-y-2.5 text-sm leading-6 text-slate-300">{["Sit alone in a quiet, well-lit place, facing the camera.", "Use headphones if you can, and speak in English.", "Answer aloud. You can interrupt or ask for a question again.", "Questions get harder when you answer well and easier when you struggle."].map((line) => <li key={line} className="flex gap-2.5"><Check size={16} className="mt-1 shrink-0 text-emerald-400" />{line}</li>)}</ul>
-          <button type="button" onClick={() => void startGeminiInterview()} disabled={startingInterview || sessionStatus !== "waiting"} className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 font-semibold text-white hover:bg-blue-500 disabled:opacity-60 ${focusRing}`}>{(startingInterview || sessionStatus === "initializing") && <LoaderCircle size={18} className="animate-spin" />}{sessionStatus === "initializing" ? "Preparing your interview" : startingInterview ? "Connecting" : "Start the interview"}</button>
+          <button type="button" onClick={() => void startGeminiInterview()} disabled={startingInterview || sessionStatus !== "waiting"} className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 font-semibold text-[#fff] hover:bg-blue-500 disabled:opacity-60 ${focusRing}`}>{(startingInterview || sessionStatus === "initializing") && <LoaderCircle size={18} className="animate-spin" />}{sessionStatus === "initializing" ? "Preparing your interview" : startingInterview ? "Connecting" : "Start the interview"}</button>
           <p className="mt-3 text-xs leading-5 text-slate-400">Starting turns on camera monitoring. It checks on this device that your face is visible, that you are alone and that you face the camera, and it counts how often you leave the tab. Video is not recorded or uploaded, and the checks do not change your score. The MediaPipe library that runs them may send usage metrics to Google.</p>
           {rounds.length > 0 && <><h3 className="mt-6 text-sm font-semibold text-white">What to expect</h3><ol className="mt-2 divide-y divide-white/10 text-sm">{rounds.map((round) => <li key={round.id} className="flex justify-between gap-3 py-2"><span className="text-slate-200">{round.name}</span><span className="shrink-0 tabular-nums text-slate-400">{round.duration} min</span></li>)}</ol></>}
         </aside>}
       </div>
-      {isSystemDesign && sessionId && sessionToken && <div className="px-4 pb-6 text-slate-900 [color-scheme:light] sm:px-6"><SystemDesignBoard sessionId={sessionId} sessionToken={sessionToken} sendToInterviewer={sendGeminiInstruction} /></div>}
+      {isSystemDesign && sessionId && sessionToken && <div className="paper px-4 pb-6 text-slate-900 sm:px-6"><SystemDesignBoard sessionId={sessionId} sessionToken={sessionToken} sendToInterviewer={sendGeminiInstruction} /></div>}
       {codingWorkspaceOpen && sessionId && sessionToken && <CodingInterviewWorkspace sessionId={sessionId} sessionToken={sessionToken} codingRoundEndsAt={codingRoundActivation?.endsAt} interviewDeadlineAt={deadlineAt} candidateStream={candidateStream} onCandidateStreamChange={(stream) => { candidateStreamRef.current = stream; setCandidateStream(stream); }} cameraEnabled={cameraEnabled} onToggleCamera={toggleCamera} avatarState={avatarState} onReturn={(result) => { void returnFromCodingWorkspace(result); }} />}
-      {sessionStatus === "completed" && <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white p-3"><div className="mx-auto flex max-w-7xl justify-end"><button type="button" onClick={() => router.push(`/reports/${sessionId}`)} className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white">View this interview report</button></div></div>}
+      {sessionStatus === "completed" && <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-room p-3"><div className="mx-auto flex max-w-7xl justify-end"><button type="button" onClick={() => router.push(`/reports/${sessionId}`)} className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-[#fff]">View this interview report</button></div></div>}
     </div>
   );
 }

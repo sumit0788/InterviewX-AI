@@ -81,7 +81,7 @@ export default function LoginPage() {
         {/* Header */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-violet-600 p-[1px] shadow-xl shadow-cyan-500/20 mb-2">
-            <div className="w-full h-full bg-[#070b1a] rounded-2xl flex items-center justify-center">
+            <div className="w-full h-full ink bg-ink rounded-2xl flex items-center justify-center">
               <Brain className="w-6 h-6 text-cyan-400" />
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <Card className="border-cyan-500/30 bg-[#090e24]/90 backdrop-blur-xl shadow-2xl">
+        <Card className="border-cyan-500/30 ink bg-ink/90 backdrop-blur-xl shadow-2xl">
           <CardContent className="pt-6">
             <div className="mb-5 grid grid-cols-2 rounded-xl bg-slate-900 p-1" aria-label="Account access">
               <Link href="/login" aria-current="page" className="rounded-lg bg-cyan-500 px-3 py-2 text-center text-sm font-semibold text-slate-950">Sign in</Link>
@@ -147,7 +147,7 @@ export default function LoginPage() {
 
               <div className="relative py-1">
                 <div className="absolute inset-0 flex items-center" aria-hidden="true"><div className="w-full border-t border-slate-700" /></div>
-                <div className="relative flex justify-center"><span className="bg-[#090e24] px-3 text-[10px] text-slate-500">or sign in with</span></div>
+                <div className="relative flex justify-center"><span className="ink bg-ink px-3 text-[10px] text-slate-400">or sign in with</span></div>
               </div>
 
               <Button
@@ -201,7 +201,7 @@ export default function LoginPage() {
         {/* Register Footer Link */}
         <div className="text-center text-xs text-slate-600">
           New to InterviewX AI?{" "}
-          <Link href="/register" className="text-cyan-400 hover:underline font-semibold">
+          <Link href="/register" className="text-cyan-700 hover:underline font-semibold">
             Create Profile &rarr;
           </Link>
         </div>
