@@ -31,6 +31,7 @@ This guide details the exact steps to deploy InterviewX AI across Vercel, Render
 3. Open **Storage** in the Supabase Dashboard:
    - Create a private bucket named `resumes`.
    - Set max file size to 10MB (`application/pdf`).
+   - Interview recordings need no setup. The website makes the private bucket `interview-recordings` the first time one is uploaded and stores each video under `<user id>/<interview id>/`. Plan for about 2.5 MB a minute, so 1 GB holds around 6 hours.
 4. Note your API credentials:
    - Project URL (`NEXT_PUBLIC_SUPABASE_URL`)
    - Publishable key (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; legacy projects may use `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
@@ -65,7 +66,7 @@ This guide details the exact steps to deploy InterviewX AI across Vercel, Render
    - **Name**: `interviewx-express-backend`
    - **Root Directory**: `server/express-backend`
    - **Environment**: `Node`
-   - **Build Command**: `npm ci && npm run build`
+   - **Build Command**: `npm install --omit=dev`
    - **Start Command**: `npm run start`
    - **Health Check Path**: `/health`
 3. Add Environment Variables:
@@ -103,18 +104,9 @@ Run the verification test suite to ensure all services are healthy:
 # Verify Next.js Production Build
 npm run build
 
-# Verify All 5 Durations & 10 Role Competency Maps
-node test-all-durations-roles.mjs
+# Run the automated tests
+npm test
 
-# Verify Real-Time AI Interviewer Voice Engine
-node test-realtime-session.mjs
-
-# Verify Resume Truth Map & Multi-Agent Evaluator
-node test-multi-agent-truth-map.mjs
-
-# Verify 9 Controlled Engineering Crisis Scenarios
-node test-crisis-simulator.mjs
-
-# Verify Transparent Environment Monitor
-node test-environment-monitor.mjs
+# Verify the crisis scenarios (needs a running server)
+node tests/live/crisis-simulator.mjs
 ```

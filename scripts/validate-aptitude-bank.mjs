@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { loadQuestions, topicQuestionIds } from "../src/lib/aptitude/runtime.ts";
-import { APTITUDE_SECTIONS } from "../src/lib/aptitude/sections.ts";
-import { APTITUDE_TOPICS } from "../src/lib/aptitude/topics.ts";
+import { loadQuestions, topicQuestionIds } from "../src/lib/aptitude/runtime.js";
+import { APTITUDE_SECTIONS } from "../src/lib/aptitude/sections.js";
+import { APTITUDE_TOPICS } from "../src/lib/aptitude/topics.js";
 
 const seen = new Set();
 let total = 0;

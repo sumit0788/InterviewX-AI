@@ -3,9 +3,9 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SHARDS } from "../src/lib/coding-practice/bank/loaders.ts";
-import { harnessFor, supportsLanguage } from "../src/lib/coding-practice/native-runners.ts";
-import { starterFor } from "../src/lib/coding-practice/starters.ts";
+import { SHARDS } from "../src/lib/coding-practice/bank/loaders.js";
+import { harnessFor, supportsLanguage } from "../src/lib/coding-practice/native-runners.js";
+import { starterFor } from "../src/lib/coding-practice/starters.js";
 
 const problems = (await Promise.all(SHARDS.map((load) => load()))).flatMap((shard) => shard.default);
 // One problem for every combination of parameter and result types.

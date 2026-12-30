@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { codingProblemValidationErrors } from "../src/lib/coding/problem-validation.ts";
+import { codingProblemValidationErrors } from "../src/lib/coding/problem-validation.js";
 
 const languages = [{ key: "javascript", label: "JavaScript (Node.js)" }];
 const validTest = { input: '["abc"]', expectedOutput: '"cba"' };

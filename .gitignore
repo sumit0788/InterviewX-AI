@@ -36,9 +36,5 @@ yarn-error.log*
 # vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
 # Python runtime for the browser, copied from node_modules on install
 /public/pyodide/

@@ -5,13 +5,13 @@ import { database, resetDatabase } from "./support/fake-supabase.mjs";
 
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://test.supabase.co";
 process.env.SUPABASE_SECRET_KEY = "test-key";
-const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.ts");
+const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.js");
 
 /** Loads the session code with its own memory, like a separate server. */
 let count = 0;
 async function server() {
   for (const key of Object.keys(globalThis)) if (key.startsWith("__interviewX")) delete globalThis[key];
-  return (await import(`../src/lib/interview-engine/session-manager.ts?server=${++count}`)).InterviewSessionManager;
+  return (await import(`../src/lib/interview-engine/session-manager.js?server=${++count}`)).InterviewSessionManager;
 }
 const plan = () => {
   const made = generateSystemDesignPlan({ candidateResume: { candidateName: "Asha", currentRole: "Engineer", yearsExperience: 2, topSkills: [], summary: "" }, jobRoleId: "full-stack", experienceLevelId: "entry-mid", salaryBandId: "10-15 LPA", durationMinutes: 30, interviewMode: "system-design" });

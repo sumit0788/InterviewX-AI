@@ -30,4 +30,18 @@ class Query {
     return { data: row ? structuredClone(row) : null, error: null };
   }
 }
-export const createAdminClient = () => ({ from: (table) => new Query(table) });
+/** Private file storage: `files` maps a path to its size. */
+export const storage = { buckets: new Map(), files: new Map(), fail: null };
+const missing = { status: 400, statusCode: "404", message: "Bucket not found" };
+const reply = async (data, needsBucket) => { await pause(); const error = storage.fail?.() || (needsBucket && !storage.buckets.has(needsBucket) ? missing : null); return error ? { data: null, error } : { data: data(), error: null }; };
+const fakeStorage = {
+  getBucket: (id) => reply(() => storage.buckets.get(id), id),
+  createBucket: (id, options) => storage.buckets.has(id) ? Promise.resolve({ data: null, error: { status: 409, message: "The resource already exists" } }) : reply(() => { storage.buckets.set(id, options); return { name: id }; }),
+  from: (id) => ({
+    list: (folder, { limit, offset }) => reply(() => [...storage.files].filter(([path]) => path.startsWith(folder + "/")).slice(offset, offset + limit).map(([path, size]) => ({ name: path.slice(folder.length + 1), metadata: { size } }))),
+    createSignedUploadUrl: (path) => reply(() => ({ signedUrl: "upload:" + path }), id),
+    createSignedUrls: (paths) => reply(() => paths.map((path) => ({ path, signedUrl: "read:" + path })), id),
+    remove: (paths) => reply(() => { for (const path of paths) storage.files.delete(path); return []; }, id),
+  }),
+};
+export const createAdminClient = () => ({ from: (table) => new Query(table), storage: fakeStorage });

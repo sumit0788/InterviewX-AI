@@ -5,10 +5,10 @@ import { database, resetDatabase } from "./support/fake-supabase.mjs";
 
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://test.supabase.co";
 process.env.SUPABASE_SECRET_KEY = "test-key";
-const { GeminiService } = await import("../src/lib/gemini/index.ts");
-const { generateDeterministicPlan } = await import("../src/lib/planning/planner-engine.ts");
-const { InterviewSessionManager: manager } = await import("../src/lib/interview-engine/session-manager.ts");
-const { INTERVIEW_QUESTION_BANK } = await import("../src/lib/planning/question-bank.ts");
+const { GeminiService } = await import("../src/lib/gemini/index.js");
+const { generateDeterministicPlan } = await import("../src/lib/planning/planner-engine.js");
+const { InterviewSessionManager: manager } = await import("../src/lib/interview-engine/session-manager.js");
+const { INTERVIEW_QUESTION_BANK } = await import("../src/lib/planning/question-bank.js");
 
 /** Stands in for Gemini: answers each prompt in turn and keeps the prompts. */
 let prompts = [], replies = [];
@@ -32,7 +32,7 @@ test("a follow-up is asked when the answer allows it, otherwise the topic change
   assert.equal(second.isFollowUp, false);
   assert.match(second.aiResponseText, /billing service/);
   const { answerNotes } = await manager.getAuthorizedInterviewerContext(id, token);
-  assert.deepEqual(answerNotes.map((note) => [note.move, note.why]), [["follow_up", "w"], ["new_topic", "Fully covered."]]);
+  assert.deepEqual(answerNotes.map((note) => [note.move, note.why]), [["go_deeper", "w"], ["new_topic", "Fully covered."]]);
   assert.equal(JSON.stringify(second.session).includes("Fully covered."), false, "the reasoning stays private during the interview");
 });
 

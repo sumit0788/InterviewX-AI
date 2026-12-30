@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createCodingAssessment, createFallbackCodingProblem } from "../src/lib/coding/problem-bank.ts";
+import { createCodingAssessment, createFallbackCodingProblem } from "../src/lib/coding/problem-bank.js";
 
 const session = {
   currentRoundIndex: 0,

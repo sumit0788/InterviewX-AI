@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { APTITUDE_QUESTIONS } from "../src/lib/aptitude/question-bank.ts";
-import { buildAptitudeProfile, evaluateAptitudeAnswers, loadQuestion, loadQuestions, locateQuestion, pickAssessment, publicQuestion, topicCounts, topicQuestionIds } from "../src/lib/aptitude/runtime.ts";
-import { estimateQuestions, MAX_ASSESSMENT_QUESTIONS, questionSeconds } from "../src/lib/aptitude/assessment-math.ts";
-import { minutesBetween, packQuestionIds, storedCount, unpackQuestionIds } from "../src/lib/aptitude/assessment-storage.ts";
-import { APTITUDE_SECTIONS } from "../src/lib/aptitude/sections.ts";
-import { APTITUDE_TOPICS, topicByName } from "../src/lib/aptitude/topics.ts";
+import { APTITUDE_QUESTIONS } from "../src/lib/aptitude/question-bank.js";
+import { buildAptitudeProfile, evaluateAptitudeAnswers, loadQuestion, loadQuestions, locateQuestion, pickAssessment, publicQuestion, topicCounts, topicQuestionIds } from "../src/lib/aptitude/runtime.js";
+import { estimateQuestions, MAX_ASSESSMENT_QUESTIONS, questionSeconds } from "../src/lib/aptitude/assessment-math.js";
+import { minutesBetween, packQuestionIds, storedCount, unpackQuestionIds } from "../src/lib/aptitude/assessment-storage.js";
+import { APTITUDE_SECTIONS } from "../src/lib/aptitude/sections.js";
+import { APTITUDE_TOPICS, topicByName } from "../src/lib/aptitude/topics.js";
 
 test("every topic has at least 100 complete, different questions", async () => {
   const counts = topicCounts();

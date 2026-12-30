@@ -63,7 +63,7 @@ InterviewX AI is an autonomous, multi-agent AI technical interview platform desi
 ## Quickstart & Local Setup
 
 ### 1. Prerequisites
-- Node.js v20+ or v24
+- Node.js v24
 - npm or pnpm
 
 ### 2. Environment Configuration
@@ -97,35 +97,42 @@ The application will be live at `http://localhost:3000`.
 
 ---
 
-## Verification Scripts
+## Language and Structure
 
-The live voice interview integration check requires a running Next.js server and
-a working Gemini API key. It exercises real Gemini calls and never substitutes
-mock interviewer responses:
+The project is plain JavaScript: `.jsx` for pages and components, `.js` for everything else. The `@/` import alias is set in `jsconfig.json`.
+
+| Folder | What is in it |
+|---|---|
+| `src/app` | Pages and API routes |
+| `src/components` | React components |
+| `src/lib` | Logic: interviews, aptitude, coding practice, reports |
+| `content` | Sources of the question banks. `npm run build:aptitude-bank` and `npm run build:coding-bank` turn them into `src/lib/*/bank` |
+| `tests` | Automated tests. `tests/live` holds checks that need a running server |
+| `server` | Optional Express and FastAPI services |
+
+### Where three.js is used
+- The interviewer in the interview room (`src/components/avatar`).
+- 3D models of solids in the "Cubes and Dice" and "Mensuration: Volume" topics (`src/components/aptitude/solid-scene.js`). A model gives the answer away, so it is offered only after a question is answered, and never during a timed test. `src/lib/aptitude/solids.js` reads the sizes from the question, and `tests/solids.test.mjs` checks every model against the answer key.
+
+---
+
+## Checks
 
 ```bash
-# Start the server in one terminal, then run this in another.
-npm run dev
-node test-voice-interview-engine.mjs
+npm test          # automated tests, no keys needed
+npm run lint      # also finds misspelled names
+npm run build
 ```
 
-Other existing platform checks:
+Live checks need `npm run dev` in another terminal. All except the crisis check call paid services with your keys:
 
 ```bash
-# Duration plans & role competency maps
-node test-all-durations-roles.mjs
-
-# Legacy real-time session flow
-node test-realtime-session.mjs
-
-# Resume Truth Map & Multi-Agent Deliberation
-node test-multi-agent-truth-map.mjs
-
-# Controlled Production Crisis Scenarios & 5D Rubrics
-node test-crisis-simulator.mjs
-
-# Environment Monitor & Ethical Telemetry
-node test-environment-monitor.mjs
+node tests/live/crisis-simulator.mjs
+node tests/live/gemini-integration.mjs
+node tests/live/model-selection.mjs
+node tests/live/gemini-live-prototype.mjs
+node tests/live/stage2-interview-engine.mjs
+node tests/live/tavus-api.mjs
 ```
 
 ---

@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizePackageBand, selectBankQuestions } from "../src/lib/planning/question-bank.ts";
-import { normalizeTargetPackage, TARGET_PACKAGE_BANDS } from "../src/lib/planning/package-bands.ts";
-import { generateSystemDesignPlan } from "../src/lib/planning/system-design-plan.ts";
-import { nextUnaskedQuestionInSection, remainingInterviewSeconds, scheduledRoundIndex } from "../src/lib/planning/section-schedule.ts";
+import { normalizePackageBand, selectBankQuestions } from "../src/lib/planning/question-bank.js";
+import { normalizeTargetPackage, TARGET_PACKAGE_BANDS } from "../src/lib/planning/package-bands.js";
+import { generateSystemDesignPlan } from "../src/lib/planning/system-design-plan.js";
+import { nextUnaskedQuestionInSection, remainingInterviewSeconds, scheduledRoundIndex } from "../src/lib/planning/section-schedule.js";
 
 test("question selection is role-aware, difficulty-calibrated, and varies by session seed", () => {
   const fresh = selectBankQuestions({ category: "JavaScript & React", roleId: "frontend", experienceLevel: "fresher", salaryBand: "0-10 LPA", count: 5, seed: 31 });

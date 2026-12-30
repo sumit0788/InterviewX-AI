@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { deflateRawSync } from "node:zlib";
-import { extractResumeText, readResumeFacts, removeContactDetails } from "../src/lib/resume/resume-text.ts";
+import { extractResumeText, readResumeFacts, removeContactDetails } from "../src/lib/resume/resume-text.js";
 
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 

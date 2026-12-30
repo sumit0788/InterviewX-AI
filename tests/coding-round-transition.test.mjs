@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CODING_ASSESSMENT_DURATION_MINUTES, codingContinuationInstruction, codingRoundExpiryAction, createCodingAssessmentWindow, createScheduledCodingWindow, isAllowedCodingStartSource, isCodingRound, isCodingRoundEligible, nextRoundIndex, shouldAutoOpenCodingWorkspace } from "../src/lib/coding/round-transition.ts";
+import { CODING_ASSESSMENT_DURATION_MINUTES, codingContinuationInstruction, codingRoundExpiryAction, createCodingAssessmentWindow, createScheduledCodingWindow, isAllowedCodingStartSource, isCodingRound, isCodingRoundEligible, nextRoundIndex, shouldAutoOpenCodingWorkspace } from "../src/lib/coding/round-transition.js";
 
 test("coding activation follows the scheduled round flag", () => {
   assert.equal(isCodingRound({ codingChallengeAllocation: { required: true } }), true);

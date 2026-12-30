@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { getProblem } from "../src/lib/coding-practice/bank.ts";
-import { harnessFor } from "../src/lib/coding-practice/native-runners.ts";
-import { starterFor } from "../src/lib/coding-practice/starters.ts";
-import { canRunLocally, localLanguages, runLocally } from "../src/lib/coding/local-runner.ts";
+import { getProblem } from "../src/lib/coding-practice/bank.js";
+import { harnessFor } from "../src/lib/coding-practice/native-runners.js";
+import { starterFor } from "../src/lib/coding-practice/starters.js";
+import { canRunLocally, localLanguages, runLocally } from "../src/lib/coding/local-runner.js";
 
 const enable = () => { process.env.NODE_ENV = "development"; process.env.CODING_LOCAL_RUNNER = "1"; };
 const problem = await getProblem("subarray-sum-equals-k");

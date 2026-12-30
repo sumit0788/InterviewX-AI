@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ANSWER_AREAS, DESIGN_AREAS, levelAfter, nextStep, openThreads, readAnswer, recordAnswerTool, startingLevel } from "../src/lib/interview-engine/adaptive.ts";
-import { DURATION_BLUEPRINTS } from "../src/lib/planning/duration-templates.ts";
+import { ANSWER_AREAS, DESIGN_AREAS, levelAfter, nextStep, openThreads, readAnswer, recordAnswerTool, startingLevel } from "../src/lib/interview-engine/adaptive.js";
+import { DURATION_BLUEPRINTS } from "../src/lib/planning/duration-templates.js";
 
 const note = (score, over = {}) => ({ area: "Technical knowledge", skill: "SQL", score, evidence: "x", gap: "", level: 2, round: 0, atSeconds: 0, ...over });
 const stages = [{ name: "Introduction", duration: 2 }, { name: "Technical knowledge", duration: 8 }, { name: "Your questions and feedback", duration: 2 }];
@@ -86,7 +86,7 @@ test("things the candidate mentioned but was not asked about stay open for later
 });
 
 test("the last stage of a system design interview is examined, not closed", async () => {
-  const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.ts");
+  const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.js");
   const { rounds } = generateSystemDesignPlan({ candidateResume: { candidateName: "A" }, durationMinutes: 30, interviewMode: "system-design" });
   const at = (elapsedSeconds) => nextStep({ stages: rounds, start: 3, notes: [note(4, { area: "Reliability", canFollowUp: true, thread: "a standby region" })], elapsedSeconds, stageNow: 4, mode: "system-design" });
   assert.equal(at(25 * 60).stage, "Reliability and trade-offs");

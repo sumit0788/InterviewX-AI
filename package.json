@@ -2,21 +2,22 @@
   "name": "interviewx-ai",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
-    "test:interview": "node --experimental-strip-types --test tests/interview-engine.test.mjs",
-    "build:aptitude-bank": "node --experimental-strip-types scripts/build-aptitude-bank.mjs",
-    "test:aptitude": "node --experimental-strip-types --test tests/aptitude.test.mjs",
-    "validate:aptitude-bank": "node --experimental-strip-types scripts/validate-aptitude-bank.mjs",
-    "import:aptitude-bank": "node --experimental-strip-types scripts/import-aptitude-bank.mjs",
-    "test:coding-practice": "node --experimental-strip-types --test tests/coding-practice.test.mjs",
-    "validate:coding-practice-runners": "node --experimental-strip-types scripts/validate-coding-practice-runners.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:interview": "node --test tests/interview-engine.test.mjs",
+    "build:aptitude-bank": "node scripts/build-aptitude-bank.mjs",
+    "test:aptitude": "node --test tests/aptitude.test.mjs",
+    "validate:aptitude-bank": "node scripts/validate-aptitude-bank.mjs",
+    "import:aptitude-bank": "node scripts/import-aptitude-bank.mjs",
+    "test:coding-practice": "node --test tests/coding-practice.test.mjs",
+    "validate:coding-practice-runners": "node scripts/validate-coding-practice-runners.mjs",
     "postinstall": "node scripts/copy-pyodide.mjs",
-    "build:coding-bank": "node --experimental-strip-types scripts/build-coding-bank.mjs"
+    "build:coding-bank": "node scripts/build-coding-bank.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -25,7 +26,6 @@
     "@monaco-editor/react": "^4.7.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
-    "@types/canvas-confetti": "^1.9.0",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
@@ -42,14 +42,9 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/three": "^0.186.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.3",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tailwindcss": "4.3.3"
   }
 }

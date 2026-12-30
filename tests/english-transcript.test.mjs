@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { englishOnly, NOT_ENGLISH_NOTE } from "../src/lib/gemini/english-transcript.ts";
+import { englishOnly, NOT_ENGLISH_NOTE } from "../src/lib/gemini/english-transcript.js";
 
 test("speech in another language is replaced by a note and English is untouched", () => {
   assert.equal(englishOnly("तो इंटरव्यू में लाइव हो गया।"), NOT_ENGLISH_NOTE);

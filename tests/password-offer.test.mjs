@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shouldOfferPassword } from "../src/lib/supabase/password-offer.ts";
-import { safeNextPath } from "../src/lib/safe-next-path.ts";
+import { shouldOfferPassword } from "../src/lib/supabase/password-offer.js";
+import { safeNextPath } from "../src/lib/safe-next-path.js";
 
 test("a password is offered once, and only to accounts without one", () => {
   assert.equal(shouldOfferPassword({ app_metadata: { providers: ["google"] }, user_metadata: {} }), true);

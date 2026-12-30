@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { topicByName } from "../src/lib/aptitude/topics.ts";
+import { topicByName } from "../src/lib/aptitude/topics.js";
 
 const inputPath = process.argv[2];
 const dryRun = process.argv.includes("--dry-run");
@@ -9,7 +9,7 @@ if (!inputPath) {
   process.exit(2);
 }
 
-const bankFile = resolve("src/lib/aptitude/question-bank.ts");
+const bankFile = resolve("src/lib/aptitude/question-bank.js");
 const existingSource = readFileSync(bankFile, "utf8");
 const existingIds = new Set([...existingSource.matchAll(/q\(\"([^\"]+)\"/g)].map((match) => match[1]));
 const allowedBands = new Set(["0-10", "10-20", "20-30", "30-40", "40-50"]);

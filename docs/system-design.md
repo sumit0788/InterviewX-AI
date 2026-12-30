@@ -4,17 +4,17 @@ How InterviewX AI stays correct and available when it runs on several servers an
 
 | Concern | Approach | Code |
 |---|---|---|
-| Several servers, one interview | The database is the source of truth. Each save checks that nobody else saved first (optimistic concurrency, with `updated_at` as the version). An expiring lock in the database allows one action at a time. | `src/lib/interview-engine/session-manager.ts` |
+| Several servers, one interview | The database is the source of truth. Each save checks that nobody else saved first (optimistic concurrency, with `updated_at` as the version). An expiring lock in the database allows one action at a time. | `src/lib/interview-engine/session-manager.js` |
 | Private data | Rubrics and expected answers are in `interview_session_private`, which only the server can read. | same |
-| Abuse and cost | Rate limits are counted in Postgres and shared by all servers. If the database fails, each server limits by itself. | `src/lib/resilience/rate-limit.ts` |
-| A service that keeps failing | A circuit breaker pauses calls to Judge0 or a Gemini model for a minute and uses the backup. | `src/lib/resilience/circuit-breaker.ts` |
-| Traffic peaks | A bulkhead runs 16 Judge0 cases at once per server. Others wait in a short line, then get a "busy" message. | `src/lib/resilience/bulkhead.ts` |
+| Abuse and cost | Rate limits are counted in Postgres and shared by all servers. If the database fails, each server limits by itself. | `src/lib/resilience/rate-limit.js` |
+| A service that keeps failing | A circuit breaker pauses calls to Judge0 or a Gemini model for a minute and uses the backup. | `src/lib/resilience/circuit-breaker.js` |
+| Traffic peaks | A bulkhead runs 16 Judge0 cases at once per server. Others wait in a short line, then get a "busy" message. | `src/lib/resilience/bulkhead.js` |
 | Large histories | Postgres adds up coding progress and returns only the totals. | `coding_practice_totals` in the migration |
-| Repeated reads | Test inputs and the language list are cached by the CDN and the browser. | `replyCached` in `src/lib/coding-practice/api.ts` |
+| Repeated reads | Test inputs and the language list are cached by the CDN and the browser. | `replyCached` in `src/lib/coding-practice/api.js` |
 | Repeated requests | A `requestId` with a unique constraint saves each submission once. | `coding_practice_submissions` |
-| Finding problems | JSON log lines, one per event, and `GET /api/health`. | `src/lib/observability/log.ts`, `src/instrumentation.ts` |
+| Finding problems | JSON log lines, one per event, and `GET /api/health`. | `src/lib/observability/log.js`, `src/instrumentation.js` |
 
-Limits are set in `LIMITS` in `rate-limit.ts`. The circuit breaker and the bulkhead keep their state per server on purpose, because they must work without a network call.
+Limits are set in `LIMITS` in `rate-limit.js`. The circuit breaker and the bulkhead keep their state per server on purpose, because they must work without a network call.
 
 ## Database
 

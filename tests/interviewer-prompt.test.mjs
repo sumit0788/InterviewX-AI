@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildInterviewerInstruction } from "../src/lib/interview-engine/interviewer-prompt.ts";
+import { buildInterviewerInstruction } from "../src/lib/interview-engine/interviewer-prompt.js";
 
 const session = (overrides = {}) => ({
   interviewType: "role", totalDurationMinutes: 30, currentRoundIndex: 0, currentQuestionIndex: 0, askedQuestionTexts: [], transcript: [],
@@ -25,7 +25,7 @@ test("resume facts reach the interviewer only for resume interviews", () => {
 });
 
 test("starting an interview never waits on AI planning", () => {
-  for (const route of ["session/route.ts", "resume/start/route.ts"]) {
+  for (const route of ["session/route.js", "resume/start/route.js"]) {
     assert.doesNotMatch(readFileSync(new URL(`../src/app/api/interview/${route}`, import.meta.url), "utf8"), /generateInterviewPlanWithGemini/);
   }
 });
@@ -44,7 +44,7 @@ test("a resume interview opens on the candidate's own work, using the full resum
 });
 
 test("no prepared question sentence reaches the interviewer, only topics and what strong answers show", async () => {
-  const { INTERVIEW_QUESTION_BANK } = await import("../src/lib/planning/question-bank.ts");
+  const { INTERVIEW_QUESTION_BANK } = await import("../src/lib/planning/question-bank.js");
   const planned = INTERVIEW_QUESTION_BANK.filter((item) => item.category === "DSA");
   const made = session();
   made.activePlan.rounds = [{ name: "Problem solving", duration: 30, goal: "One problem", questions: planned.map((item) => ({ questionText: item.prompt, technology: item.technology, expectedKeyPoints: item.expectedAnswerPoints, followUpQuestions: item.followUps, category: "DSA" })) }];
@@ -54,7 +54,7 @@ test("no prepared question sentence reaches the interviewer, only topics and wha
 });
 
 test("a system design interview keeps its problem, has no behavioural part and does not close early", async () => {
-  const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.ts");
+  const { generateSystemDesignPlan } = await import("../src/lib/planning/system-design-plan.js");
   const activePlan = generateSystemDesignPlan({ candidateResume: { candidateName: "Asha" }, jobRoleId: "full-stack", experienceLevelId: "senior", salaryBandId: "10-15 LPA", durationMinutes: 30, interviewMode: "system-design", systemDesignScenarioId: "design-uber" });
   const start = buildInterviewerInstruction(session({ activePlan }), 180);
   const later = buildInterviewerInstruction(session({ activePlan, currentRoundIndex: 3, transcript: [{ role: "ai", text: "Hi" }] }), 180);

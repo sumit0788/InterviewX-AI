@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { StreamResampler } from "../src/lib/audio/resample.ts";
+import { StreamResampler } from "../src/lib/audio/resample.js";
 
 const tone = (hz, rate, count) => Int16Array.from({ length: count }, (_, i) => Math.round(10000 * Math.sin((2 * Math.PI * hz * i) / rate)));
 const rms = (values) => Math.sqrt(values.reduce((sum, v) => sum + v * v, 0) / values.length);

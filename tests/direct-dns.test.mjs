@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createDirectLookup } from "../src/lib/net/direct-dns.ts";
+import { createDirectLookup } from "../src/lib/net/direct-dns.js";
 
 const system = (_host, options, callback) => callback(null, options.all ? [{ address: "9.9.9.9", family: 4 }] : "9.9.9.9", 4);
 const run = (lookup, host, options) => new Promise((resolve, reject) => lookup(host, options, (error, address) => (error ? reject(error) : resolve(address))));

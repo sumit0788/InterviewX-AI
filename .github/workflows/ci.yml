@@ -16,8 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: types, run: npx tsc --noEmit }
-          - { name: lint, run: npx eslint src tests }
+          - { name: lint, run: npx eslint . }
           - { name: tests, run: npm test }
           - { name: build, run: npm run build }
     name: ${{ matrix.name }}

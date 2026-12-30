@@ -1,9 +1,9 @@
 import "./support/app-modules.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Bulkhead } from "../src/lib/resilience/bulkhead.ts";
-import { CircuitBreaker, isOutage } from "../src/lib/resilience/circuit-breaker.ts";
-import { takeLocal } from "../src/lib/resilience/local-limit.ts";
+import { Bulkhead } from "../src/lib/resilience/bulkhead.js";
+import { CircuitBreaker, isOutage } from "../src/lib/resilience/circuit-breaker.js";
+import { takeLocal } from "../src/lib/resilience/local-limit.js";
 
 test("a circuit opens after repeated failures, lets one trial through and closes again", () => {
   let now = 0; const gate = new CircuitBreaker({ failures: 2, coolDownMs: 1000, now: () => now });

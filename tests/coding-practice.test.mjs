@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CATALOG, COLLECTION_COUNTS, LEVEL_COUNTS } from "../src/lib/coding-practice/catalog.ts";
-import { SHARDS } from "../src/lib/coding-practice/bank/loaders.ts";
-import { getProblem, publicProblem } from "../src/lib/coding-practice/bank.ts";
-import { sameAnswer, statusOf } from "../src/lib/coding-practice/compare.ts";
-import { prepareScript } from "../src/lib/coding-practice/js-execute.ts";
-import { harnessFor, supportsLanguage } from "../src/lib/coding-practice/native-runners.ts";
-import { starterFor } from "../src/lib/coding-practice/starters.ts";
-import { packSlugs, pickProblems, planLevels, PRICE, unpackSlugs } from "../src/lib/coding-practice/timed-rules.ts";
-import { buildPracticeProfile } from "../src/lib/coding-practice/runtime.ts";
+import { CATALOG, COLLECTION_COUNTS, LEVEL_COUNTS } from "../src/lib/coding-practice/catalog.js";
+import { SHARDS } from "../src/lib/coding-practice/bank/loaders.js";
+import { getProblem, publicProblem } from "../src/lib/coding-practice/bank.js";
+import { sameAnswer, statusOf } from "../src/lib/coding-practice/compare.js";
+import { prepareScript } from "../src/lib/coding-practice/js-execute.js";
+import { harnessFor, supportsLanguage } from "../src/lib/coding-practice/native-runners.js";
+import { starterFor } from "../src/lib/coding-practice/starters.js";
+import { packSlugs, pickProblems, planLevels, PRICE, unpackSlugs } from "../src/lib/coding-practice/timed-rules.js";
+import { buildPracticeProfile } from "../src/lib/coding-practice/runtime.js";
 
 const problems = (await Promise.all(SHARDS.map((load) => load()))).flatMap((shard) => shard.default);
 

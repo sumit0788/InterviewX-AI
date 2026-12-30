@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { authErrorMessage } from "../src/lib/supabase/auth-errors.ts";
+import { authErrorMessage } from "../src/lib/supabase/auth-errors.js";
 
 test("a failed login explains that Google accounts have no password", () => {
   assert.match(authErrorMessage({ code: "invalid_credentials", message: "Invalid login credentials" }, "x"), /signed up with Google/);
